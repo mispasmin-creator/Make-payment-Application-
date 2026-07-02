@@ -1,0 +1,463 @@
+﻿
+> make-payments-pmmpl-application@0.0.0 lint
+> oxlint
+
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/context/AuthContext.jsx:25:16]
+ 24 |         setUser(JSON.parse(savedUser));
+ 25 |       } catch (e) {
+    :                |
+    :                `-- 'e' is declared here
+ 26 |         localStorage.removeItem('pms_user');
+    `----
+  help: Consider handling this error.
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+   ,-[src/context/AuthContext.jsx:6:14]
+ 5 | 
+ 6 | export const useAuth = () => {
+   :              ^^^^^^^
+ 7 |   const context = useContext(AuthContext);
+   `----
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/utils/helpers.js:29:12]
+ 28 |     });
+ 29 |   } catch (e) {
+    :            |
+    :            `-- 'e' is declared here
+ 30 |     return "-";
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/utils/helpers.js:46:12]
+ 45 |     });
+ 46 |   } catch (e) {
+    :            |
+    :            `-- 'e' is declared here
+ 47 |     return "-";
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Identifier 'Eye' is imported but never used.
+   ,-[src/pages/PaymentApproval.jsx:4:26]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { ClipboardCheck, Eye, Search, Check, X, AlertTriangle } from 'lucide-react';
+   :                          ^|^
+   :                           `-- 'Eye' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'formatDate' is imported but never used.
+   ,-[src/pages/PaymentApproval.jsx:5:26]
+ 4 | import { ClipboardCheck, Eye, Search, Check, X, AlertTriangle } from 'lucide-react';
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   :                          ^^^^^|^^^^
+   :                               `-- 'formatDate' is imported here
+ 6 | import { Dialog, Spinner } from '../components/ui/Dialogs';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'user' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/pages/PaymentApproval.jsx:10:11]
+  9 |   const { payments, updatePaymentWorkflow, loading } = useData();
+ 10 |   const { user } = useAuth();
+    :           ^^|^
+    :             `-- 'user' is declared here
+ 11 | 
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Identifier 'Plus' is imported but never used.
+   ,-[src/pages/UserManagement.jsx:5:10]
+ 4 | import { 
+ 5 |   Users, Plus, Search, Edit2, Trash2, ShieldAlert, AlertCircle, 
+   :          ^^|^
+   :            `-- 'Plus' is imported here
+ 6 |   CheckCircle2, UserPlus, Shield, Power, Key, UserCheck, Building2
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Power' is imported but never used.
+   ,-[src/pages/UserManagement.jsx:6:35]
+ 5 |   Users, Plus, Search, Edit2, Trash2, ShieldAlert, AlertCircle, 
+ 6 |   CheckCircle2, UserPlus, Shield, Power, Key, UserCheck, Building2
+   :                                   ^^|^^
+   :                                     `-- 'Power' is imported here
+ 7 | } from 'lucide-react';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Settings' is imported but never used.
+   ,-[src/components/shared/Layout.jsx:6:53]
+ 5 | import { 
+ 6 |   CreditCard, ShieldAlert, Moon, Sun, Bell, LogOut, Settings, 
+   :                                                     ^^^^|^^^
+   :                                                         `-- 'Settings' is imported here
+ 7 |   Menu, X, Clock, CheckCircle2, AlertCircle, FilePlus2, UserCheck,
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'AlertCircle' is imported but never used.
+   ,-[src/components/shared/Layout.jsx:7:33]
+ 6 |   CreditCard, ShieldAlert, Moon, Sun, Bell, LogOut, Settings, 
+ 7 |   Menu, X, Clock, CheckCircle2, AlertCircle, FilePlus2, UserCheck,
+   :                                 ^^^^^|^^^^^
+   :                                      `-- 'AlertCircle' is imported here
+ 8 |   Landmark, Coins, FileSpreadsheet, Users
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Eye' is imported but never used.
+   ,-[src/pages/Posting.jsx:4:27]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { FileSpreadsheet, Eye, Search, Check, AlertTriangle } from 'lucide-react';
+   :                           ^|^
+   :                            `-- 'Eye' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Check' is imported but never used.
+   ,-[src/pages/Posting.jsx:4:40]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { FileSpreadsheet, Eye, Search, Check, AlertTriangle } from 'lucide-react';
+   :                                        ^^|^^
+   :                                          `-- 'Check' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'user' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/pages/Posting.jsx:10:11]
+  9 |   const { payments, updatePaymentWorkflow, loading } = useData();
+ 10 |   const { user } = useAuth();
+    :           ^^|^
+    :             `-- 'user' is declared here
+ 11 | 
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/utils/export.js:67:19]
+ 66 |             }
+ 67 |           } catch(e) {}
+    :                   |
+    :                   `-- 'e' is declared here
+ 68 |         }
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Variable 'originalContent' is declared but never used. Unused variables should start with a '_'.
+     ,-[src/utils/export.js:124:9]
+ 123 | 
+ 124 |   const originalContent = document.body.innerHTML;
+     :         ^^^^^^^|^^^^^^^
+     :                `-- 'originalContent' is declared here
+ 125 |   
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+     ,-[src/services/mockDb.js:137:12]
+ 136 |     return JSON.parse(data);
+ 137 |   } catch (e) {
+     :            |
+     :            `-- 'e' is declared here
+ 138 |     return defaultValue;
+     `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Identifier 'Eye' is imported but never used.
+   ,-[src/pages/ChannelFunding.jsx:4:17]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { Coins, Eye, CheckCircle2, Search, Calendar, Landmark, AlertTriangle } from 'lucide-react';
+   :                 ^|^
+   :                  `-- 'Eye' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'CheckCircle2' is imported but never used.
+   ,-[src/pages/ChannelFunding.jsx:4:22]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { Coins, Eye, CheckCircle2, Search, Calendar, Landmark, AlertTriangle } from 'lucide-react';
+   :                      ^^^^^^|^^^^^
+   :                            `-- 'CheckCircle2' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Calendar' is imported but never used.
+   ,-[src/pages/ChannelFunding.jsx:4:44]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { Coins, Eye, CheckCircle2, Search, Calendar, Landmark, AlertTriangle } from 'lucide-react';
+   :                                            ^^^^|^^^
+   :                                                `-- 'Calendar' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Landmark' is imported but never used.
+   ,-[src/pages/ChannelFunding.jsx:4:54]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { Coins, Eye, CheckCircle2, Search, Calendar, Landmark, AlertTriangle } from 'lucide-react';
+   :                                                      ^^^^|^^^
+   :                                                          `-- 'Landmark' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'user' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/pages/ChannelFunding.jsx:10:11]
+  9 |   const { payments, updatePaymentWorkflow, loading } = useData();
+ 10 |   const { user } = useAuth();
+    :           ^^|^
+    :             `-- 'user' is declared here
+ 11 | 
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Identifier 'Clock' is imported but never used.
+   ,-[src/components/payments/PaymentDetailsDialog.jsx:6:13]
+ 5 | import { 
+ 6 |   FileText, Clock, CheckCircle2, AlertTriangle, ShieldCheck, 
+   :             ^^|^^
+   :               `-- 'Clock' is imported here
+ 7 |   MessageSquare, History, Calendar, DollarSign, Tag, User, 
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'CheckCircle2' is imported but never used.
+   ,-[src/components/payments/PaymentDetailsDialog.jsx:6:20]
+ 5 | import { 
+ 6 |   FileText, Clock, CheckCircle2, AlertTriangle, ShieldCheck, 
+   :                    ^^^^^^|^^^^^
+   :                          `-- 'CheckCircle2' is imported here
+ 7 |   MessageSquare, History, Calendar, DollarSign, Tag, User, 
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Calendar' is imported but never used.
+   ,-[src/components/payments/PaymentDetailsDialog.jsx:7:27]
+ 6 |   FileText, Clock, CheckCircle2, AlertTriangle, ShieldCheck, 
+ 7 |   MessageSquare, History, Calendar, DollarSign, Tag, User, 
+   :                           ^^^^|^^^
+   :                               `-- 'Calendar' is imported here
+ 8 |   ArrowRight, Download, Send, Check, X
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Tag' is imported but never used.
+   ,-[src/components/payments/PaymentDetailsDialog.jsx:7:49]
+ 6 |   FileText, Clock, CheckCircle2, AlertTriangle, ShieldCheck, 
+ 7 |   MessageSquare, History, Calendar, DollarSign, Tag, User, 
+   :                                                 ^|^
+   :                                                  `-- 'Tag' is imported here
+ 8 |   ArrowRight, Download, Send, Check, X
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'User' is imported but never used.
+   ,-[src/components/payments/PaymentDetailsDialog.jsx:7:54]
+ 6 |   FileText, Clock, CheckCircle2, AlertTriangle, ShieldCheck, 
+ 7 |   MessageSquare, History, Calendar, DollarSign, Tag, User, 
+   :                                                      ^^|^
+   :                                                        `-- 'User' is imported here
+ 8 |   ArrowRight, Download, Send, Check, X
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'ArrowRight' is imported but never used.
+   ,-[src/components/payments/PaymentDetailsDialog.jsx:8:3]
+ 7 |   MessageSquare, History, Calendar, DollarSign, Tag, User, 
+ 8 |   ArrowRight, Download, Send, Check, X
+   :   ^^^^^|^^^^
+   :        `-- 'ArrowRight' is imported here
+ 9 | } from 'lucide-react';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:30:14]
+ 29 |       return JSON.parse(payment["Approval History"] || '[]');
+ 30 |     } catch (e) {
+    :              |
+    :              `-- 'e' is declared here
+ 31 |       return [];
+    `----
+  help: Consider handling this error.
+
+  x react-hooks(rules-of-hooks): React Hook "useAuth" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:15:38]
+ 14 | 
+ 15 |   const { user, canPerformAction } = useAuth();
+    :                                      ^^^^|^^^^
+    :                                          `-- This Hook call is not reachable on every render path.
+ 16 |   const { updatePaymentWorkflow, activities } = useData();
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useData" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:16:49]
+ 15 |   const { user, canPerformAction } = useAuth();
+ 16 |   const { updatePaymentWorkflow, activities } = useData();
+    :                                                 ^^^^|^^^^
+    :                                                     `-- This Hook call is not reachable on every render path.
+ 17 | 
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:18:33]
+ 17 | 
+ 18 |   const [comment, setComment] = useState('');
+    :                                 ^^^^^^|^^^^^
+    :                                       `-- This Hook call is not reachable on every render path.
+ 19 |   const [loading, setLoading] = useState(false);
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:19:33]
+ 18 |   const [comment, setComment] = useState('');
+ 19 |   const [loading, setLoading] = useState(false);
+    :                                 ^^^^^^^|^^^^^^^
+    :                                        `-- This Hook call is not reachable on every render path.
+ 20 |   const [error, setError] = useState('');
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:20:29]
+ 19 |   const [loading, setLoading] = useState(false);
+ 20 |   const [error, setError] = useState('');
+    :                             ^^^^^^|^^^^^
+    :                                   `-- This Hook call is not reachable on every render path.
+ 21 | 
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:23:39]
+ 22 |   // Finance input fields
+ 23 |   const [actualDate, setActualDate] = useState(new Date().toISOString().split('T')[0]);
+    :                                       ^^^^^^^^^^^^^^^^^^^^^^^^|^^^^^^^^^^^^^^^^^^^^^^^
+    :                                                               `-- This Hook call is not reachable on every render path.
+ 24 |   const [paymentMode, setPaymentMode] = useState(payment["Payment Mode"] || 'NEFT');
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:24:41]
+ 23 |   const [actualDate, setActualDate] = useState(new Date().toISOString().split('T')[0]);
+ 24 |   const [paymentMode, setPaymentMode] = useState(payment["Payment Mode"] || 'NEFT');
+    :                                         ^^^^^^^^^^^^^^^^^^^^^|^^^^^^^^^^^^^^^^^^^^^
+    :                                                              `-- This Hook call is not reachable on every render path.
+ 25 | 
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:27:20]
+ 26 |       // Multi-step Timeline loading
+ 27 | ,->   const timeline = useMemo(() => {
+ 28 | |       try {
+ 29 | |         return JSON.parse(payment["Approval History"] || '[]');
+ 30 | |       } catch (e) {
+ 31 | |         return [];
+ 32 | |       }
+ 33 | |->   }, [payment]);
+    : `---- This Hook call is not reachable on every render path.
+ 34 |     
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:36:49]
+ 35 |       // General comments from database or simulated comments
+ 36 | ,->   const [generalComments, setGeneralComments] = useState([
+ 37 | |       { id: 1, user: payment.Maker, role: 'Maker', text: `Initiated payment request for ${payment["Pay To"]}. Reference details attached.`, timestamp: payment["Created At"] }
+ 38 | |->   ]);
+    : `---- This Hook call is not reachable on every render path.
+ 39 |       
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:40:53]
+ 39 |   
+ 40 |   const [newGeneralComment, setNewGeneralComment] = useState('');
+    :                                                     ^^^^^^|^^^^^
+    :                                                           `-- This Hook call is not reachable on every render path.
+ 41 | 
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/components/payments/PaymentDetailsDialog.jsx:59:23]
+ 58 |       // Filter activities corresponding to this specific payment
+ 59 | ,->   const paymentLogs = useMemo(() => {
+ 60 | |       return activities.filter(act => 
+ 61 | |         act.Details?.includes(payment["Payment Number"]) || 
+ 62 | |         act.Action?.includes(payment["Payment Number"])
+ 63 | |       );
+ 64 | |->   }, [activities, payment]);
+    : `---- This Hook call is not reachable on every render path.
+ 65 |     
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  ! eslint(no-unused-vars): Identifier 'Eye' is imported but never used.
+   ,-[src/pages/MakePayment.jsx:4:22]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { CreditCard, Eye, Search, Check, AlertTriangle, Send } from 'lucide-react';
+   :                      ^|^
+   :                       `-- 'Eye' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Check' is imported but never used.
+   ,-[src/pages/MakePayment.jsx:4:35]
+ 3 | import { useAuth } from '../context/AuthContext';
+ 4 | import { CreditCard, Eye, Search, Check, AlertTriangle, Send } from 'lucide-react';
+   :                                   ^^|^^
+   :                                     `-- 'Check' is imported here
+ 5 | import { formatCurrency, formatDate } from '../utils/helpers';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'user' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/pages/MakePayment.jsx:10:11]
+  9 |   const { payments, updatePaymentWorkflow, loading } = useData();
+ 10 |   const { user } = useAuth();
+    :           ^^|^
+    :             `-- 'user' is declared here
+ 11 | 
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+     ,-[src/context/DataContext.jsx:164:16]
+ 163 |         timeline = JSON.parse(payment["Approval History"] || '[]');
+ 164 |       } catch (e) {}
+     :                |
+     :                `-- 'e' is declared here
+ 165 | 
+     `----
+  help: Consider handling this error.
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+   ,-[src/context/DataContext.jsx:8:14]
+ 7 | 
+ 8 | export const useData = () => {
+   :              ^^^^^^^
+ 9 |   const context = useContext(DataContext);
+   `----
+
+Found 34 warnings and 11 errors.
+Finished in 35ms on 21 files with 91 rules using 8 threads.
