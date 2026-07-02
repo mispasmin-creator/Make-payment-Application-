@@ -126,7 +126,7 @@ export const Login = () => {
           <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider mb-3 text-center">
             Reviewer Demo Accounts
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-2"> 
             {[
               { label: 'Maker', user: 'maker', pass: 'maker123', color: 'bg-sky-950/40 border-sky-900/30 text-sky-400 hover:bg-sky-900/20' },
               { label: 'Checker', user: 'checker', pass: 'checker123', color: 'bg-indigo-950/40 border-indigo-900/30 text-indigo-400 hover:bg-indigo-900/20' },
