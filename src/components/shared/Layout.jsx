@@ -11,7 +11,7 @@ import { cn, formatDateTime } from '../../utils/helpers';
 import { api } from '../../services/api';
 
 export const Layout = ({ children }) => {
-  const { user, logout, canPerformAction } = useAuth();
+  const { user, logout, canPerformAction, hasPageAccess } = useAuth();
   const { notifications, markNotificationAsRead, clearNotifications } = useData();
   const navigate = useNavigate();
   const location = useLocation();
@@ -102,21 +102,23 @@ export const Layout = ({ children }) => {
           <div className="flex-1 overflow-y-auto py-4 px-3 space-y-1 overflow-x-hidden">
             
             {/* Dashboard */}
-            <button
-              onClick={() => handleMenuClick('/dashboard')}
-              className={cn(
-                "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left whitespace-nowrap",
-                isActive('/dashboard') 
-                  ? "bg-blue-50 dark:bg-blue-955/40 text-blue-600 dark:text-blue-400" 
-                  : "text-slate-655 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-slate-100"
-              )}
-            >
-              <LayoutDashboard className="h-4.5 w-4.5 flex-shrink-0" />
-              <span>Dashboard</span>
-            </button>
+            {hasPageAccess('Dashboard') && (
+              <button
+                onClick={() => handleMenuClick('/dashboard')}
+                className={cn(
+                  "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left whitespace-nowrap",
+                  isActive('/dashboard') 
+                    ? "bg-blue-50 dark:bg-blue-955/40 text-blue-600 dark:text-blue-400" 
+                    : "text-slate-655 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-slate-100"
+                )}
+              >
+                <LayoutDashboard className="h-4.5 w-4.5 flex-shrink-0" />
+                <span>Dashboard</span>
+              </button>
+            )}
 
             {/* 1. Payment Creation */}
-            {canPerformAction('create_payment') && (
+            {hasPageAccess('Payment Creation') && (
               <button
                 onClick={() => handleMenuClick('/payment-creation')}
                 className={cn(
@@ -132,7 +134,7 @@ export const Layout = ({ children }) => {
             )}
 
             {/* 2. Channel Funding */}
-            {['admin', 'finance'].includes(userRole.toLowerCase()) && (
+            {hasPageAccess('Channel Funding') && (
               <button
                 onClick={() => handleMenuClick('/channel-funding')}
                 className={cn(
@@ -148,13 +150,13 @@ export const Layout = ({ children }) => {
             )}
 
             {/* 3. Payment Approval */}
-            {['admin', 'checker', 'approver'].includes(userRole.toLowerCase()) && (
+            {hasPageAccess('Payment Approval') && (
               <button
                 onClick={() => handleMenuClick('/payment-approval')}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left whitespace-nowrap",
                   isActive('/payment-approval') 
-                    ? "bg-blue-50 dark:bg-blue-955/40 text-blue-600 dark:text-blue-400" 
+                    ? "bg-blue-50 dark:bg-blue-955/40 text-blue-600 dark:text-blue-450" 
                     : "text-slate-655 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-slate-100"
                 )}
               >
@@ -164,7 +166,7 @@ export const Layout = ({ children }) => {
             )}
 
             {/* 4. Posting */}
-            {['admin', 'finance'].includes(userRole.toLowerCase()) && (
+            {hasPageAccess('Posting') && (
               <button
                 onClick={() => handleMenuClick('/posting')}
                 className={cn(
@@ -180,7 +182,7 @@ export const Layout = ({ children }) => {
             )}
 
             {/* 5. Make Payment */}
-            {['admin', 'finance'].includes(userRole.toLowerCase()) && (
+            {hasPageAccess('Make Payment') && (
               <button
                 onClick={() => handleMenuClick('/make-payment')}
                 className={cn(
@@ -196,7 +198,7 @@ export const Layout = ({ children }) => {
             )}
 
             {/* User Management */}
-            {['admin'].includes(userRole.toLowerCase()) && (
+            {hasPageAccess('User Management') && (
               <button
                 onClick={() => handleMenuClick('/user-management')}
                 className={cn(
@@ -406,18 +408,20 @@ export const Layout = ({ children }) => {
             <div className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
               
               {/* Dashboard */}
-              <button
-                onClick={() => handleMenuClick('/dashboard')}
-                className={cn(
-                  "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left",
-                  isActive('/dashboard') ? "bg-blue-50 dark:bg-blue-955/40 text-blue-600 dark:text-blue-450" : "text-slate-600 dark:text-slate-450 hover:bg-slate-50 dark:hover:bg-slate-850"
-                )}
-              >
-                <LayoutDashboard className="h-4.5 w-4.5" />
-                <span>Dashboard</span>
-              </button>
+              {hasPageAccess('Dashboard') && (
+                <button
+                  onClick={() => handleMenuClick('/dashboard')}
+                  className={cn(
+                    "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left",
+                    isActive('/dashboard') ? "bg-blue-50 dark:bg-blue-955/40 text-blue-600 dark:text-blue-450" : "text-slate-600 dark:text-slate-450 hover:bg-slate-50 dark:hover:bg-slate-850"
+                  )}
+                >
+                  <LayoutDashboard className="h-4.5 w-4.5" />
+                  <span>Dashboard</span>
+                </button>
+              )}
 
-              {canPerformAction('create_payment') && (
+              {hasPageAccess('Payment Creation') && (
                 <button
                   onClick={() => handleMenuClick('/payment-creation')}
                   className={cn(
@@ -430,7 +434,7 @@ export const Layout = ({ children }) => {
                 </button>
               )}
 
-              {['admin', 'finance'].includes(userRole.toLowerCase()) && (
+              {hasPageAccess('Channel Funding') && (
                 <button
                   onClick={() => handleMenuClick('/channel-funding')}
                   className={cn(
@@ -443,7 +447,7 @@ export const Layout = ({ children }) => {
                 </button>
               )}
 
-              {['admin', 'checker', 'approver'].includes(userRole.toLowerCase()) && (
+              {hasPageAccess('Payment Approval') && (
                 <button
                   onClick={() => handleMenuClick('/payment-approval')}
                   className={cn(
@@ -456,7 +460,7 @@ export const Layout = ({ children }) => {
                 </button>
               )}
 
-              {['admin', 'finance'].includes(userRole.toLowerCase()) && (
+              {hasPageAccess('Posting') && (
                 <button
                   onClick={() => handleMenuClick('/posting')}
                   className={cn(
@@ -469,7 +473,7 @@ export const Layout = ({ children }) => {
                 </button>
               )}
 
-              {['admin', 'finance'].includes(userRole.toLowerCase()) && (
+              {hasPageAccess('Make Payment') && (
                 <button
                   onClick={() => handleMenuClick('/make-payment')}
                   className={cn(
@@ -482,7 +486,7 @@ export const Layout = ({ children }) => {
                 </button>
               )}
 
-              {['admin'].includes(userRole.toLowerCase()) && (
+              {hasPageAccess('User Management') && (
                 <button
                   onClick={() => handleMenuClick('/user-management')}
                   className={cn(

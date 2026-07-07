@@ -18,6 +18,9 @@ export const DataProvider = ({ children }) => {
   const [payments, setPayments] = useState([]);
   const [vendors, setVendors] = useState([]);
   const [fms, setFms] = useState([]);
+  const [firms, setFirms] = useState([]);
+  const [typeOfFunding, setTypeOfFunding] = useState([]);
+  const [paymentModes, setPaymentModes] = useState([]);
   const [users, setUsers] = useState([]); // Loaded only for admin
   const [activities, setActivities] = useState([]);
   const [notifications, setNotifications] = useState([]);
@@ -32,6 +35,9 @@ export const DataProvider = ({ children }) => {
         setPayments(res.payments || []);
         setVendors(res.vendors || []);
         setFms(res.fms || []);
+        setFirms(res.firms || []);
+        setTypeOfFunding(res.typeOfFunding || []);
+        setPaymentModes(res.paymentModes || []);
         
         if (res.users) {
           setUsers(res.users);
@@ -435,6 +441,9 @@ export const DataProvider = ({ children }) => {
     payments,
     vendors,
     fms,
+    firms,
+    typeOfFunding,
+    paymentModes,
     users,
     activities,
     notifications,

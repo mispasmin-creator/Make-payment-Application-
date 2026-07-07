@@ -5,7 +5,7 @@ import { formatCurrency, formatDate } from '../utils/helpers';
 import { Dialog, Spinner } from '../components/ui/Dialogs';
 
 export const MakePayment = () => {
-  const { payments, updatePaymentWorkflow, loading } = useData();
+  const { payments, paymentModes = [], updatePaymentWorkflow, loading } = useData();
 
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('active'); // 'active' or 'history'
@@ -346,11 +346,19 @@ export const MakePayment = () => {
                     onChange={(e) => setPaymentMode(e.target.value)}
                     className="w-full rounded border px-3 py-2 text-xs outline-none bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
                   >
-                    <option value="NEFT">NEFT</option>
-                    <option value="RTGS">RTGS</option>
-                    <option value="IMPS">IMPS</option>
-                    <option value="Cheque">Cheque</option>
-                    <option value="Cash">Cash</option>
+                    {paymentModes.length > 0 ? (
+                      paymentModes.map(mode => (
+                        <option key={mode} value={mode}>{mode}</option>
+                      ))
+                    ) : (
+                      <>
+                        <option value="NEFT">NEFT</option>
+                        <option value="RTGS">RTGS</option>
+                        <option value="IMPS">IMPS</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Cash">Cash</option>
+                      </>
+                    )}
                   </select>
                 </div>
 

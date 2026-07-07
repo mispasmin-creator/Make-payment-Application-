@@ -8,10 +8,10 @@ import {
 import { Dialog, CustomSelect, Spinner } from '../components/ui/Dialogs';
 import { generatePaymentNumber, formatCurrency } from '../utils/helpers';
 
-const FIRM_OPTIONS = ["PMMPL", "PMM Logisol", "PMM Retail", "PMM Infra", "PMM Ventures"];
+const FIRM_OPTIONS = [""];
 
 export const CreatePayment = () => {
-  const { payments, fms, users, addPayment, updatePaymentWorkflow, fetchData, loading } = useData();
+  const { payments, fms, firms, users, addPayment, updatePaymentWorkflow, fetchData, loading } = useData();
   const { user } = useAuth();
 
   // Page States
@@ -49,19 +49,23 @@ export const CreatePayment = () => {
 
   // Calculate dynamic firm options assigned to current user
   const userFirms = useMemo(() => {
+    // Try to load firms from master table first
+    if (firms && firms.length > 0) {
+      return firms.map(f => f.name || f);
+    }
     const assigned = user?.firms || user?.Firms || user?.["Firm Name"] || '';
     if (assigned) {
       return assigned.split(',').map(f => f.trim());
     }
     // Fallback to all unique Firm Names from the Master sheet
-    const names = fms.map(f => f["Firm Name"] || f["FIRM Name"] || f["Firm name"]).filter(Boolean);
+    const names = fms.map(f => f["Firm Name"] || f["FIRM Name"] || f["Firm name"] || f.firm_name || f.name).filter(Boolean);
     const uniqueNames = [...new Set(names)];
     return uniqueNames.length > 0 ? uniqueNames : FIRM_OPTIONS;
-  }, [user, fms]);
+  }, [user, fms, firms]);
 
   // Get unique FMS Name options from Master sheet
   const fmsOptions = useMemo(() => {
-    const names = fms.map(f => f["Fms Name"] || f["FMS Name"]).filter(Boolean);
+    const names = fms.map(f => f["Fms Name"] || f["FMS Name"] || f.fms_name || f.name || f["FMS name"]).filter(Boolean);
     return [...new Set(names)];
   }, [fms]);
 
@@ -72,7 +76,7 @@ export const CreatePayment = () => {
     
     // Find initial FMS Category
     const initialFms = fms.find(f => (f.Status || f.status || 'Active') === 'Active') || fms[0];
-    setFmsName(initialFms ? (initialFms["Fms Name"] || initialFms["FMS Name"]) : '');
+    setFmsName(initialFms ? (initialFms["FMS Name"] || initialFms["Fms Name"] || initialFms.fms_name || initialFms.name) : '');
     
     setPayTo('');
     
@@ -103,7 +107,8 @@ export const CreatePayment = () => {
         setAttachmentFile({
           base64: base64Data,
           name: file.name,
-          type: file.type
+          type: file.type,
+          rawFile: file
         });
       };
       reader.readAsDataURL(file);
@@ -140,7 +145,7 @@ export const CreatePayment = () => {
     const checkersList = users.filter(u => (u.role || u.Role || '').toLowerCase() === 'checker').map(u => u.name || u.Name);
     const resolvedChecker = checkersList[0] || "Sarah Checker";
     
-    const fmsObject = fms.find(f => (f["Fms Name"] || f["FMS Name"]) === fmsName);
+    const fmsObject = fms.find(f => (f["FMS Name"] || f["Fms Name"] || f.fms_name || f.name || f["FMS name"]) === fmsName);
     const resolvedDepartment = fmsObject?.Department || "IT";
 
     // Expected completion date defaults to 5 days from now
@@ -448,7 +453,7 @@ export const CreatePayment = () => {
                       </span>
                     </td>
                     <td className="px-5 py-3.5 font-semibold text-slate-800 dark:text-slate-200">
-                      {p["Firm Name"] || 'PMMPL'}
+                      {p["Firm Name"]}
                     </td>
                     <td className="px-5 py-3.5 font-mono text-[10px] text-slate-400">
                       {p["Unique Number"]}

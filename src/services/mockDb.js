@@ -2,12 +2,12 @@
 // Replicates the Google Sheets backend behavior
 
 const SEED_USERS = [
-  { Username: "admin", Password: "admin123", Role: "Admin", Name: "System Admin", Email: "admin@company.com", Status: "Active" },
-  { Username: "maker", Password: "maker123", Role: "Maker", Name: "John Maker", Email: "maker@company.com", Status: "Active" },
-  { Username: "checker", Password: "checker123", Role: "Checker", Name: "Sarah Checker", Email: "checker@company.com", Status: "Active" },
-  { Username: "approver", Password: "approver123", Role: "Approver", Name: "Michael Approver", Email: "approver@company.com", Status: "Active" },
-  { Username: "finance", Password: "finance123", Role: "Finance", Name: "David Finance", Email: "finance@company.com", Status: "Active" },
-  { Username: "viewer", Password: "viewer123", Role: "Viewer", Name: "Alice Viewer", Email: "viewer@company.com", Status: "Active" }
+  { Username: "admin", Password: "admin123", Role: "Admin", Name: "System Admin", Email: "admin@company.com", Status: "Active", Firms: "PMMPL, PMM Logisol, PMM Retail, PMM Infra, PMM Ventures", Pages: "Dashboard, Payment Creation, Channel Funding, Payment Approval, Posting, Make Payment, User Management" },
+  { Username: "maker", Password: "maker123", Role: "Maker", Name: "John Maker", Email: "maker@company.com", Status: "Active", Firms: "PMMPL, PMM Logisol", Pages: "Dashboard, Payment Creation" },
+  { Username: "checker", Password: "checker123", Role: "Checker", Name: "Sarah Checker", Email: "checker@company.com", Status: "Active", Firms: "PMMPL, PMM Logisol, PMM Retail", Pages: "Dashboard, Payment Creation, Payment Approval" },
+  { Username: "approver", Password: "approver123", Role: "Approver", Name: "Michael Approver", Email: "approver@company.com", Status: "Active", Firms: "PMMPL, PMM Logisol, PMM Retail, PMM Infra, PMM Ventures", Pages: "Dashboard, Payment Approval" },
+  { Username: "finance", Password: "finance123", Role: "Finance", Name: "David Finance", Email: "finance@company.com", Status: "Active", Firms: "PMMPL, PMM Logisol, PMM Retail, PMM Infra, PMM Ventures", Pages: "Dashboard, Channel Funding, Posting, Make Payment" },
+  { Username: "viewer", Password: "viewer123", Role: "Viewer", Name: "Alice Viewer", Email: "viewer@company.com", Status: "Active", Firms: "PMMPL", Pages: "Dashboard" }
 ];
 
 const SEED_VENDORS = [
@@ -167,15 +167,18 @@ export const mockDb = {
     mockDb.init();
     return {
       users: getStorageItem("pms_users", SEED_USERS).map(u => ({
-        username: u.Username,
-        role: u.Role,
-        name: u.Name,
-        email: u.Email,
-        status: u.Status
+        username: u.Username || u.username,
+        role: u.Role || u.role,
+        name: u.Name || u.name,
+        email: u.Email || u.email,
+        status: u.Status || u.status,
+        firms: u.Firms || u.firms || '',
+        pages: u.Pages || u.pages || ''
       })),
       vendors: getStorageItem("pms_vendors", SEED_VENDORS),
       fms: getStorageItem("pms_fms", SEED_FMS),
-      payments: getStorageItem("pms_payments", SEED_PAYMENTS)
+      payments: getStorageItem("pms_payments", SEED_PAYMENTS),
+      paymentModes: ["NEFT", "RTGS", "IMPS", "Cheque", "Cash"]
     };
   },
 
@@ -193,11 +196,13 @@ export const mockDb = {
     return {
       success: true,
       user: {
-        username: user.Username,
-        role: user.Role,
-        name: user.Name,
-        email: user.Email,
-        status: user.Status
+        username: user.Username || user.username,
+        role: user.Role || user.role,
+        name: user.Name || user.name,
+        email: user.Email || user.email,
+        status: user.Status || user.status,
+        firms: user.Firms || user.firms || '',
+        pages: user.Pages || user.pages || ''
       }
     };
   },
@@ -317,7 +322,7 @@ export const mockDb = {
 
   updateUser: (username, updateData) => {
     const users = getStorageItem("pms_users", SEED_USERS);
-    const idx = users.findIndex(u => u.Username === username);
+    const idx = users.findIndex(u => (u.Username || u.username || '').toLowerCase() === username.toLowerCase());
     if (idx === -1) return { success: false, error: "User not found" };
     users[idx] = { ...users[idx], ...updateData };
     setStorageItem("pms_users", users);
@@ -326,7 +331,7 @@ export const mockDb = {
 
   deleteUser: (username) => {
     let users = getStorageItem("pms_users", SEED_USERS);
-    users = users.filter(u => u.Username !== username);
+    users = users.filter(u => (u.Username || u.username || '').toLowerCase() !== username.toLowerCase());
     setStorageItem("pms_users", users);
     return { success: true };
   }

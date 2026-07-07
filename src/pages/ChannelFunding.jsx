@@ -5,7 +5,7 @@ import { formatCurrency, formatDate } from '../utils/helpers';
 import { Dialog, CustomSelect, Spinner } from '../components/ui/Dialogs';
 
 export const ChannelFunding = () => {
-  const { payments, fms = [], updatePaymentWorkflow, loading } = useData();
+  const { payments, fms = [], typeOfFunding = [], updatePaymentWorkflow, loading } = useData();
 
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('active'); // 'active' or 'history'
@@ -17,6 +17,9 @@ export const ChannelFunding = () => {
   const [error, setError] = useState('');
 
   const typeOfFundingOptions = useMemo(() => {
+    if (typeOfFunding && typeOfFunding.length > 0) {
+      return typeOfFunding.map(t => t.name || t);
+    }
     const options = (fms || [])
       .map(f => {
         const key = Object.keys(f).find(k => k.trim().toLowerCase() === "type of funding");
@@ -26,13 +29,13 @@ export const ChannelFunding = () => {
       .map(val => String(val).trim());
     const uniqueOptions = Array.from(new Set(options));
     return uniqueOptions.length > 0 ? uniqueOptions : [
-      "SBI Corporate A/c 3211",
-      "HDFC Current A/c 5499",
-      "ICICI Treasury A/c 8801",
-      "Petty Cash Fund",
-      "Vendor Credit Line"
+      "GDFSFY",
+      "BHFDDF",
+      "AFAFAEF",
+      "AEAFAEFA",
+      "EAF"
     ];
-  }, [fms]);
+  }, [fms, typeOfFunding]);
 
   const fundingPayments = useMemo(() => {
     return payments.filter(p => {

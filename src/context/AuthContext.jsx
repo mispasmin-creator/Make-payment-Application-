@@ -120,6 +120,16 @@ export const AuthProvider = ({ children }) => {
     return userRole === roles.toLowerCase();
   };
 
+  const hasPageAccess = (pageName) => {
+    if (!user) return false;
+    const role = (user.role || user.Role || '').toLowerCase();
+    if (role === 'admin') return true;
+
+    const pagesList = user.pages || user.Pages || '';
+    if (!pagesList) return false;
+    return pagesList.split(',').map(p => p.trim().toLowerCase()).includes(pageName.toLowerCase());
+  };
+
   const value = {
     user,
     loading,
@@ -127,7 +137,8 @@ export const AuthProvider = ({ children }) => {
     login,
     logout,
     canPerformAction,
-    isRole
+    isRole,
+    hasPageAccess
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

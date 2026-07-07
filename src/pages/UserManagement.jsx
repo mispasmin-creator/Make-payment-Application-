@@ -9,7 +9,7 @@ import { Dialog, ConfirmDialog, Spinner } from '../components/ui/Dialogs';
 import { cn } from '../utils/helpers';
 
 export const UserManagement = () => {
-  const { users, addUser, editUser, deleteUser, loading } = useData();
+  const { users, firms, addUser, editUser, deleteUser, loading } = useData();
   const { user: currentUser } = useAuth();
 
   // Search & Filter
@@ -25,11 +25,19 @@ export const UserManagement = () => {
 
   const FIRM_OPTIONS = ["PMMPL", "PMM Logisol", "PMM Retail", "PMM Infra", "PMM Ventures"];
 
+  const firmsList = useMemo(() => {
+    if (firms && firms.length > 0) {
+      return firms.map(f => f.name || f);
+    }
+    return FIRM_OPTIONS;
+  }, [firms]);
+
   // Form State
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [selectedFirms, setSelectedFirms] = useState([]);
+  const [selectedPages, setSelectedPages] = useState([]);
   
   // Hidden default states for role and status to support auth/RBAC flow compatibility
   const [role, setRole] = useState('Maker');
@@ -81,7 +89,8 @@ export const UserManagement = () => {
     setPassword('');
     setName('');
     setSelectedFirms([]);
-    setRole('Maker');
+    setSelectedPages(["Dashboard", "Payment Creation"]);
+    setRole('User');
     setStatus('Active');
     setError('');
     setSuccess('');
@@ -94,12 +103,22 @@ export const UserManagement = () => {
     setUsername(u.username || u.Username || '');
     setPassword(''); // Leave password empty by default
     setName(u.name || u.Name || '');
-    setRole(u.role || u.Role || 'Maker');
     setStatus(u.status || u.Status || 'Active');
+    
+    const uRole = u.role || u.Role || 'User';
+    if (['maker', 'checker', 'approver', 'finance', 'viewer'].includes(uRole.toLowerCase())) {
+      setRole('User');
+    } else {
+      setRole(uRole);
+    }
     
     // Parse assigned firms
     const uFirms = u.firms || u.Firms || u["Firm Name"] || '';
     setSelectedFirms(uFirms ? uFirms.split(', ').map(f => f.trim()) : []);
+    
+    // Parse permitted pages
+    const uPages = u.pages || u.Pages || '';
+    setSelectedPages(uPages ? uPages.split(', ').map(p => p.trim()) : []);
     
     setError('');
     setSuccess('');
@@ -121,19 +140,29 @@ export const UserManagement = () => {
       return;
     }
 
-    if (selectedFirms.length === 0) {
-      setError("Please select at least one assigned firm.");
-      return;
+    if (role !== 'Admin') {
+      if (selectedFirms.length === 0) {
+        setError("Please select at least one assigned firm.");
+        return;
+      }
+
+      if (selectedPages.length === 0) {
+        setError("Please select at least one permitted page.");
+        return;
+      }
     }
 
     setIsSubmitting(true);
 
+    const allPagesList = ["Dashboard", "Payment Creation", "Channel Funding", "Payment Approval", "Posting", "Make Payment", "User Management"];
+    
     const payload = {
       Username: username.trim(),
       Name: name.trim(),
       Role: role,
       Status: status,
-      Firms: selectedFirms.join(', '),
+      Firms: role === 'Admin' ? firmsList.join(', ') : selectedFirms.join(', '),
+      Pages: role === 'Admin' ? allPagesList.join(', ') : selectedPages.join(', '),
       Email: `${username.trim().toLowerCase()}@company.com` // Default email
     };
 
@@ -241,13 +270,14 @@ export const UserManagement = () => {
               <th className="px-5 py-3.5">Username</th>
               <th className="px-5 py-3.5">Disbursement Role</th>
               <th className="px-5 py-3.5">Assigned Firms</th>
+              <th className="px-5 py-3.5">Permitted Pages</th>
               <th className="px-5 py-3.5 text-center">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-850/40">
             {loading ? (
               <tr>
-                <td colSpan={5} className="text-center py-10">
+                <td colSpan={6} className="text-center py-10">
                   <div className="flex flex-col items-center gap-2">
                     <Spinner className="h-6 w-6 text-blue-600" />
                     <span className="text-slate-400">Fetching user directory...</span>
@@ -256,7 +286,7 @@ export const UserManagement = () => {
               </tr>
             ) : filteredUsers.length === 0 ? (
               <tr>
-                <td colSpan={5} className="text-center py-10 text-slate-400 italic">No users found.</td>
+                <td colSpan={6} className="text-center py-10 text-slate-400 italic">No users found.</td>
               </tr>
             ) : (
               filteredUsers.map(u => {
@@ -291,10 +321,22 @@ export const UserManagement = () => {
                         {uFirms.split(',').map(f => f.trim()).map(firm => (
                           <span 
                             key={firm}
-                            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30 text-[9px] font-semibold"
+                            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-955/20 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30 text-[9px] font-semibold"
                           >
                             <Building2 className="h-2.5 w-2.5" />
                             {firm}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <div className="flex flex-wrap gap-1 max-w-[220px]">
+                        {(u.pages || u.Pages || '').split(',').map(p => p.trim()).filter(Boolean).map(page => (
+                          <span 
+                            key={page}
+                            className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-955/20 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30 text-[9px] font-semibold"
+                          >
+                            {page}
                           </span>
                         ))}
                       </div>
@@ -405,38 +447,122 @@ export const UserManagement = () => {
               </div>
             </div>
 
-            {/* Firm Name (Multi-select) */}
-            <div className="flex flex-col gap-1.5">
+            {/* Role Selection Dropdown */}
+            <div className="flex flex-col gap-1">
               <label className="font-semibold text-slate-700 dark:text-slate-350">
-                Firm Names <span className="text-rose-500">*</span>
+                System Role <span className="text-rose-500">*</span>
               </label>
-              <div className="grid grid-cols-2 gap-2 mt-1">
-                {FIRM_OPTIONS.map(firm => {
-                  const isChecked = selectedFirms.includes(firm);
-                  return (
-                    <label 
-                      key={firm}
-                      className={cn(
-                        "flex items-center gap-2 px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 text-xs cursor-pointer select-none transition-colors",
-                        isChecked ? "border-blue-500/40 bg-blue-50/10 text-blue-600 dark:text-blue-400" : ""
-                      )}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => {
-                          setSelectedFirms(prev => 
-                            prev.includes(firm) ? prev.filter(f => f !== firm) : [...prev, firm]
-                          );
-                        }}
-                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-3.5 w-3.5"
-                      />
-                      <span>{firm}</span>
-                    </label>
-                  );
-                })}
-              </div>
+              <select
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                disabled={isSubmitting}
+                className="rounded border border-slate-250 dark:border-slate-750 bg-white dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-blue-500 font-semibold"
+              >
+                <option value="Admin">Admin</option>
+                <option value="User">User</option>
+              </select>
             </div>
+
+            {role !== 'Admin' && (
+              <>
+                {/* Firm Name (Multi-select) */}
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex justify-between items-center">
+                    <label className="font-semibold text-slate-700 dark:text-slate-350">
+                      Firm Names <span className="text-rose-500">*</span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (selectedFirms.length === firmsList.length) {
+                          setSelectedFirms([]);
+                        } else {
+                          setSelectedFirms([...firmsList]);
+                        }
+                      }}
+                      className="text-[10px] text-blue-655 dark:text-blue-400 font-bold hover:underline"
+                    >
+                      {selectedFirms.length === firmsList.length ? "Deselect All" : "Select All"}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 mt-1">
+                    {firmsList.map(firm => {
+                      const isChecked = selectedFirms.includes(firm);
+                      return (
+                        <label 
+                          key={firm}
+                          className={cn(
+                            "flex items-center gap-2 px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 text-xs cursor-pointer select-none transition-colors",
+                            isChecked ? "border-blue-500/40 bg-blue-50/10 text-blue-600 dark:text-blue-400" : ""
+                          )}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              setSelectedFirms(prev => 
+                                prev.includes(firm) ? prev.filter(f => f !== firm) : [...prev, firm]
+                              );
+                            }}
+                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-3.5 w-3.5"
+                          />
+                          <span>{firm}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Page Access (Multi-select) */}
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex justify-between items-center">
+                    <label className="font-semibold text-slate-700 dark:text-slate-350">
+                      Page Access Permissions <span className="text-rose-500">*</span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const allPages = ["Dashboard", "Payment Creation", "Channel Funding", "Payment Approval", "Posting", "Make Payment", "User Management"];
+                        if (selectedPages.length === allPages.length) {
+                          setSelectedPages([]);
+                        } else {
+                          setSelectedPages([...allPages]);
+                        }
+                      }}
+                      className="text-[10px] text-blue-650 dark:text-blue-400 font-bold hover:underline"
+                    >
+                      {selectedPages.length === 7 ? "Deselect All" : "Select All"}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 mt-1">
+                    {["Dashboard", "Payment Creation", "Channel Funding", "Payment Approval", "Posting", "Make Payment", "User Management"].map(page => {
+                      const isChecked = selectedPages.includes(page);
+                      return (
+                        <label 
+                          key={page}
+                          className={cn(
+                            "flex items-center gap-2 px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 text-xs cursor-pointer select-none transition-colors",
+                            isChecked ? "border-blue-500/40 bg-blue-50/10 text-blue-600 dark:text-blue-400" : ""
+                          )}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              setSelectedPages(prev => 
+                                prev.includes(page) ? prev.filter(p => p !== page) : [...prev, page]
+                              );
+                            }}
+                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-3.5 w-3.5"
+                          />
+                          <span>{page}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* Dialog Form Actions */}
             <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-850 mt-4">
@@ -452,7 +578,7 @@ export const UserManagement = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 bg-blue-650 hover:bg-blue-755 text-white rounded font-bold flex items-center gap-1.5 shadow-sm"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-750 text-white rounded font-bold flex items-center gap-1.5 shadow-sm"
               >
                 {isSubmitting && <Spinner className="h-3 w-3" />}
                 <UserCheck className="h-3.5 w-3.5" />
